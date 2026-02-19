@@ -1,0 +1,12 @@
+#
+#
+#
+
+newmtl  Mesh Mesh_ Mesh_AllColors_Material
+illum 2
+Ka 0.100000 0.100000 0.100000
+Kd 0.550000 0.550000 0.550000
+Ks 0.800000 0.800000 0.800000
+Ns 30.000000
+map_Kd texture_gradient.png
+

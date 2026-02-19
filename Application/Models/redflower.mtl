@@ -1,0 +1,19 @@
+#
+#
+#
+
+newmtl Meshpart1 Mesh_Meshpart1Mtl
+illum 2
+Ka 1.000000 0.000000 0.000000
+Kd 1.000000 0.000000 0.000000
+Ks 0.396078 0.000000 0.000000
+Ns 0.000000
+
+newmtl Meshpart2 Mesh_Meshpart2Mtl
+illum 2
+Ka 0.067725 0.315763 0.067725
+Kd 0.067725 0.315763 0.067725
+Ks 0.004515 0.021051 0.004515
+Ns 0.000000
+map_Kd Meshpart2_diff.png
+
