@@ -23,7 +23,6 @@ public:
 	void __init__log(int posX, int posY, int listY, int type, int rotation);
 	void __init__paper(int posX, int posY, int listY, int rotation);
 
-	Vector3 getTreeArrayInfo(int idx);
 	int getTreeMaxSize();
 
 	const static int MAX_SIZE = 222;

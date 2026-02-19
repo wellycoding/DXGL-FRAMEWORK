@@ -54,9 +54,6 @@
     <ClCompile Include="Source\Entities.cpp">
       <Filter>AssignObjrcts</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Player.cpp">
-      <Filter>AssignObjrcts</Filter>
-    </ClCompile>
     <ClCompile Include="Source\SceneWIU.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -105,9 +102,6 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Source\Entities.h">
-      <Filter>AssignObjrcts</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Player.h">
       <Filter>AssignObjrcts</Filter>
     </ClInclude>
     <ClInclude Include="Source\SceneWIU.h">

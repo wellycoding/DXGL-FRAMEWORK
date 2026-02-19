@@ -20,7 +20,6 @@
 #include "LoadTGA.h"
 #include "Light.h"
 #include "FPCamera.h"
-#include "Player.h"
 #include "CollisionDetection.h"
 #include "Entities.h"
 #include <cstdlib>
@@ -99,12 +98,6 @@ void SceneWIU::Init()
 
 	srand(static_cast<unsigned int>(time(0)));
 	// Initialise camera properties
-	struct position {
-		int x = 15;
-		int y = 0;
-		int z = 15;
-	};
-	position Position;
 	camera.Init(glm::vec3(Position.x, Position.y, Position.z), glm::vec3(0, 0, 0), glm::vec3(0, 1, 0), glm::vec3(0, 0, 1.5f));
 	gameWidth = 50.0f;
 
@@ -164,7 +157,6 @@ void SceneWIU::Init()
 		}
 
 	}
-	pRadius = 2.5f;
 	Mesh::SetMaterialLoc(
 		m_parameters[U_MATERIAL_AMBIENT],
 		m_parameters[U_MATERIAL_DIFFUSE],
@@ -300,17 +292,6 @@ void SceneWIU::Init()
 			glUniform3fv(m_parameters[U_LIGHT1_POSITION], 1, glm::value_ptr(lightPosition_cameraspace));
 
 		}
-	
-	win = false;
-	cutscene = false;
-	enableLight = true;
-	showCoord = false;
-	paperYOffset = 3;
-	numPage = 0;
-	ghostPos = glm::vec3(270, (player.pos.y - 15), 250);
-	previousPos = camera.position;
-	previousRight = camera.right;
-	previousView = camera.view;
 
 }
 
@@ -319,7 +300,7 @@ void SceneWIU::Update(double dt)
 	HandleKeyPress();
 	if (win) return;
 	if (KeyboardController::GetInstance()->IsKeyPressed('Z')) {
-		camera.Init(glm::vec3(player.pos.x, player.pos.y, player.pos.z), glm::vec3(0, 0, 0), glm::vec3(0, 1, 0), glm::vec3(0, 0, 1.5f));
+		camera.Init(glm::vec3(Position.x, Position.y, Position.z), glm::vec3(0, 0, 0), glm::vec3(0, 1, 0), glm::vec3(0, 0, 1.5f));
 	}
 
 	if (maxFlashes == 3) {
@@ -373,8 +354,8 @@ void SceneWIU::Update(double dt)
 		glm::vec3 treePos(tree.entityPos[0][ct], 0, tree.entityPos[1][ct]);
 		glm::vec3 camPos(camera.position.x, 0, camera.position.z);
 
-		if (CollisionCircleToCircle(treePos, tree.treeRadius, camPos, pRadius)) {
-			ResolveCircleToCircle(treePos, tree.treeRadius, camPos, pRadius);
+		if (CollisionCircleToCircle(treePos, tree.treeRadius, camPos, hitboxLength)) {
+			ResolveCircleToCircle(treePos, tree.treeRadius, camPos, hitboxLength);
 			camera.position.x = camPos.x;
 			camera.position.z = camPos.z;
 		}
@@ -394,9 +375,9 @@ void SceneWIU::Update(double dt)
 	if (camera.target.z < 0) camera.target.z = 0;
 
 	glm::vec3 cottagePos = glm::vec3(camera.cottageX, 0, camera.cottageZ);
-	if (OverlapCircleToAABB(camera.position, cottagePos, 60, 40, pRadius)) {
+	if (OverlapCircleToAABB(camera.position, cottagePos, 60, 40, hitboxLength)) {
 		camera.cCottage = true;
-		ResolveCircleToAABB(camera.position, cottagePos, 60, 40, pRadius);
+		ResolveCircleToAABB(camera.position, cottagePos, 60, 40, hitboxLength);
 	}
 	else {
 		camera.cCottage = false;
@@ -404,7 +385,7 @@ void SceneWIU::Update(double dt)
 
 	for (int p = 0; p < tree.MAX_PAPER_SIZE; p++) {
 		glm::vec3 paperLoc = glm::vec3(tree.paperPos[0][p], paperYOffset, tree.paperPos[1][p]);
-		if (OverlapCircleToAABB(camera.position, paperLoc, 5, 10, pRadius)) {
+		if (OverlapCircleToAABB(camera.position, paperLoc, 5, 10, hitboxLength)) {
 			if (KeyboardController::GetInstance()->IsKeyPressed('E')) {
 				numPage++;
 				tree.paperPos[0][p] = -100;
@@ -491,10 +472,6 @@ void SceneWIU::Render()
 		glUniform3fv(m_parameters[U_LIGHT0_POSITION], 1, glm::value_ptr(lightPosition_cameraspace));
 	}
 
-	modelStack.PushMatrix();
-	RenderMesh(meshList[GEO_AXES], true);
-	modelStack.PopMatrix();
-
 	if (light[1].type == Light::LIGHT_DIRECTIONAL)
 	{
 		glm::vec3 lightDir(light[1].position.x, light[1].position.y, light[1].position.z);
@@ -513,6 +490,9 @@ void SceneWIU::Render()
 		glUniform3fv(m_parameters[U_LIGHT0_POSITION], 1, glm::value_ptr(lightPosition_cameraspace));
 	}
 
+	modelStack.PushMatrix();
+	RenderMesh(meshList[GEO_AXES], true);
+	modelStack.PopMatrix();
 	modelStack.PushMatrix();
 	RenderSkybox();
 	modelStack.PopMatrix();

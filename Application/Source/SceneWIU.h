@@ -140,17 +140,15 @@ private:
 	bool flashOn = false;
 	bool flashing = false;
 	int maxFlashes = 0;
-	float pRadius;
 	float paperYOffset;
 	bool win;
-	bool cutscene;
-	glm::vec3 previousPos;
-	glm::vec3 previousRight;
-	glm::vec3 previousView;
-	glm::vec3 previousTarget;
-	glm::vec3 previousUp;
 
-	Player player;
+	struct playerPosition {
+		int x = 15;
+		int y = 0;
+		int z = 15;
+	};
+	playerPosition Position;
 	Entity tree;
 
 	float eyeLevel = -5.f;

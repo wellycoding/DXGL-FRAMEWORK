@@ -157,7 +157,6 @@
     <ClCompile Include="Source\MatrixStack.cpp" />
     <ClCompile Include="Source\Mesh.cpp" />
     <ClCompile Include="Source\MeshBuilder.cpp" />
-    <ClCompile Include="Source\Player.cpp" />
     <ClCompile Include="Source\SceneWIU.cpp" />
     <ClCompile Include="Source\shader.cpp" />
   </ItemGroup>
@@ -174,7 +173,6 @@
     <ClInclude Include="Source\MatrixStack.h" />
     <ClInclude Include="Source\Mesh.h" />
     <ClInclude Include="Source\MeshBuilder.h" />
-    <ClInclude Include="Source\Player.h" />
     <ClInclude Include="Source\Scene.h" />
     <ClInclude Include="Source\SceneWIU.h" />
     <ClInclude Include="Source\shader.hpp" />
